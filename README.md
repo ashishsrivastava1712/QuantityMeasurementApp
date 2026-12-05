@@ -518,6 +518,77 @@ $env:DB_PASSWORD = "your_mysql_password"
 
 ---
 
+## How to Clone, Set Up & Run (For Other Users)
+
+Anyone cloning this repository onto a new machine (reviewers, teammates, or contributors) can get up and running in a few minutes:
+
+### 1. Check Prerequisites
+- **Git** (`git --version`)
+- **JDK 21 LTS** (`java -version`)
+- **MySQL 8.0+** running on `localhost:3306` *(optional for running tests — all 395 unit & H2 tests run offline without MySQL!)*
+- *(Maven is bundled via `./mvnw` / `.\mvnw.cmd` — no separate Maven install required.)*
+
+### 2. Clone the Repository
+```bash
+# Option A: HTTPS (recommended for quick cloning)
+git clone https://github.com/ashishsrivastava1712/QuantityMeasurementApp.git
+cd QuantityMeasurementApp
+
+# Option B: SSH (if you have GitHub SSH keys configured)
+git clone git@github.com:ashishsrivastava1712/QuantityMeasurementApp.git
+cd QuantityMeasurementApp
+```
+*(If you plan to submit changes via Pull Request, click **Fork** on GitHub first and clone your forked repository URL instead.)*
+
+### 3. Switch to the Code Branch (`dev`)
+> **Important:** The default `main` branch contains only the project documentation (`README.md`). All application source code and automated tests live on the **`dev`** branch.
+
+```bash
+git fetch --all
+git checkout dev
+```
+
+### 4. Configure Your Local Machine
+1. Create the local MySQL schema on your machine:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS quantity_measurement_db;
+   ```
+2. Export **your own** MySQL password as an environment variable before running the server:
+   ```powershell
+   # Windows PowerShell
+   $env:DB_PASSWORD = "<YOUR_MYSQL_PASSWORD>"
+   # Optional overrides: $env:DB_USERNAME = "root"; $env:APP_REPOSITORY_TYPE = "JPA"
+   ```
+   ```bash
+   # macOS / Linux
+   export DB_PASSWORD="<YOUR_MYSQL_PASSWORD>"
+   ```
+
+### 5. Run Tests & Start the Application
+```bash
+# 1. Run all 395 automated unit & H2 integration tests
+# Windows
+.\mvnw.cmd test
+# macOS / Linux
+./mvnw test
+
+# 2. Start the Spring Boot server on http://localhost:8080
+# Windows
+.\mvnw.cmd spring-boot:run
+# macOS / Linux
+./mvnw spring-boot:run
+```
+**IDE Setup (IntelliJ IDEA / Eclipse / VS Code):** Import as a Maven project (`pom.xml`), select JDK 21, set `DB_PASSWORD` in your Run Configuration, and run `com.quantitymeasurement.QuantitymeasurementappApplication`.
+
+**Verify:** Visit `http://localhost:8080/actuator/health` (`{"status":"UP"}`) or Swagger UI at `http://localhost:8080/swagger-ui.html`.
+
+### 6. Common First-Time Setup Tips
+- **Don't see `src/` after cloning?** Run `git checkout dev` — you are still on the documentation-only `main` branch.
+- **Port conflict (`8080` or `5173` already in use)?** Stop the process occupying the port or override the port locally before starting.
+- **Permission error on `./mvnw` (macOS/Linux)?** Run `chmod +x mvnw` once before executing `./mvnw`.
+
+---
+
 ## How to Start the Application
 
 Follow these step-by-step instructions to start **Quantity Measurement Application** locally:
