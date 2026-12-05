@@ -518,6 +518,63 @@ $env:DB_PASSWORD = "your_mysql_password"
 
 ---
 
+## How to Start the Application
+
+Follow these step-by-step instructions to start **Quantity Measurement Application** locally:
+
+### Step 1: Clone & Switch to the Code Branch (`dev`)
+```bash
+git clone https://github.com/ashishsrivastava1712/QuantityMeasurementApp.git
+cd QuantityMeasurementApp
+git checkout dev
+```
+
+### Step 2: Prepare Database & Environment Variables
+Ensure MySQL 8+ is running on `localhost:3306`, then create the database:
+```sql
+CREATE DATABASE IF NOT EXISTS quantity_measurement_db;
+```
+Set your MySQL password environment variable before starting (defaults: `DB_URL=jdbc:mysql://localhost:3306/quantity_measurement_db`, `DB_USERNAME=root`, `APP_REPOSITORY_TYPE=JPA`):
+```powershell
+# Windows PowerShell
+$env:DB_PASSWORD = "your_mysql_password"
+# Optional: $env:APP_REPOSITORY_TYPE = "JPA"   # JPA | DATABASE | CACHE
+```
+```bash
+# macOS / Linux
+export DB_PASSWORD="your_mysql_password"
+```
+
+### Step 3: Start the Spring Boot Application
+**Option A — Using Maven Wrapper (Recommended):**
+```bash
+# Windows (PowerShell / Command Prompt)
+.\mvnw.cmd spring-boot:run
+
+# macOS / Linux
+./mvnw spring-boot:run
+```
+
+**Option B — Build & Run Executable JAR:**
+```bash
+./mvnw clean package -DskipTests
+java -jar target/QuantityMeasurementApp-0.0.1-SNAPSHOT.jar
+```
+
+**Option C — From IntelliJ IDEA:**
+Configure `DB_PASSWORD` in Run Configurations, then run `src/main/java/com/quantitymeasurement/QuantitymeasurementappApplication.java`.
+
+### Step 4: Verify the Application is Running
+The server starts on **`http://localhost:8080`**:
+- **Health Check:** `http://localhost:8080/actuator/health` → `{"status":"UP"}`
+- **Swagger UI:** `http://localhost:8080/swagger-ui.html`
+- **Quick API Check:**
+  ```bash
+  curl http://localhost:8080/actuator/health
+  ```
+
+---
+
 ## 11. Author
 
 **Ashish Srivastava**  
